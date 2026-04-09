@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เลข ๗ ตัว ๙ ฐาน — สัตตพยากรณ์ (Ultimate Edition)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:        #c9933a;
+  --gold-light:  #e8b96a;
+  --gold-pale:   #f5e6c8;
+  --deep:        #110c04;
+  --dark:        #1a1008;
+  --mid:         #2e1e08;
+  --parchment:   #fdf6e8;
+  --parchment-d: #f0e3c0;
+  --accent:      #8b1a1a;
+  --muted:       #7a6040;
+  --border:      rgba(201,147,58,0.25);
+  --border-s:    rgba(201,147,58,0.55);
+  --sun:   #e8883a;
+  --moon:  #a8c8e8;
+  --mars:  #dd4444;
+  --merc:  #6bc8a0;
+  --jup:   #e8c840;
+  --ven:   #e898b8;
+  --sat:   #9898b8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--deep);
+  color: var(--parchment);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: 
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(201,147,58,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 85% 95%, rgba(139,26,26,0.05) 0%, transparent 65%);
+}
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 860px; margin: 0 auto;
+  padding: 44px 24px 100px;
+}
+
+/* ── HEADER ── */
+.hdr { text-align: center; margin-bottom: 52px; animation: fadeDown .8s ease both; }
+.hdr-orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
+.hdr-line { flex: 1; max-width: 110px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.hdr h1 {
+  font-family: 'Noto Serif Thai', serif;
+  font-size: clamp(26px, 5vw, 44px); font-weight: 700;
+  color: var(--gold-light); letter-spacing: .05em; line-height: 1.25;
+}
+.hdr-sub { font-size: 12px; color: var(--muted); margin-top: 10px; letter-spacing: .18em; }
+
+/* ── PANEL ── */
+.panel {
+  background: rgba(17,12,4,.88);
+  border: 1px solid var(--border); border-radius: 3px;
+  padding: 32px; margin-bottom: 24px;
+  backdrop-filter: blur(6px);
+}
+
+.fg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+@media (max-width: 540px) { .fg { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 7px; }
+label { font-size: 11px; color: var(--gold-light); letter-spacing: .13em; font-weight: 500; }
+
+select, input {
+  width: 100%; padding: 11px 15px;
+  background: rgba(46,30,8,.5); border: 1px solid var(--border);
+  border-radius: 2px; color: var(--parchment);
+  font-size: 14px; outline: none;
+}
+
+.btn-wrap { text-align: center; margin-top: 30px; }
+.btn {
+  padding: 13px 52px;
+  background: linear-gradient(135deg, var(--gold) 0%, #9a6820 100%);
+  border: none; border-radius: 2px; color: var(--deep);
+  font-family: 'Noto Serif Thai', serif; font-size: 16px; font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── RESULT TABLE ── */
+.result { display: none; margin-top: 40px; }
+.result.show { display: block; }
+
+.base-tbl-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); }
+.base-tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+.base-tbl th { background: rgba(201,147,58,.15); color: var(--gold); padding: 12px; border: 1px solid var(--border); }
+.base-tbl td { padding: 10px; border: 1px solid var(--border); text-align: center; }
+.row-label { background: rgba(201,147,58,.05); font-weight: bold; text-align: left !important; color: var(--gold-pale); }
+
+/* ── TABS ── */
+.topic-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--border); }
+.topic-tab { padding: 15px 5px; text-align: center; cursor: pointer; border-right: 1px solid var(--border); font-size: 12px; }
+.topic-tab.active { background: rgba(201,147,58,.2); color: var(--gold-light); }
+.topic-panels { padding: 25px; border: 1px solid var(--border); border-top: none; background: rgba(17,12,4,0.5); min-height: 200px; }
+.topic-panel { display: none; line-height: 1.8; }
+.topic-panel.active { display: block; animation: fadeUp 0.5s ease; }
+
+.sri { color: #6bc8a0; font-weight: bold; }
+.kali { color: #ff5555; font-weight: bold; }
+
+@keyframes fadeUp { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
+@keyframes fadeDown { from{opacity:0; transform:translateY(-10px)} to{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr">
+  <div class="hdr-orn"><div class="hdr-line"></div><div style="color:var(--gold)">✦</div><div class="hdr-line"></div></div>
+  <h1>เลข ๗ ตัว ๙ ฐาน</h1>
+  <div class="hdr-sub">สัตตพยากรณ์ · มหาสัตตเลข · ระบบอาตมะ-อัตตา</div>
+</header>
+
+<div class="panel">
+  <div class="fg">
+    <div class="field"><label>ชื่อเจ้าชะตา</label><input type="text" id="cust_name" placeholder="ระบุชื่อ"></div>
+    <div class="field"><label>วันเกิด</label>
+      <select id="day">
+        <option value="1">อาทิตย์ (๑)</option><option value="2">จันทร์ (๒)</option><option value="3">อังคาร (๓)</option>
+        <option value="4">พุธ (๔)</option><option value="5">พฤหัสบดี (๕)</option><option value="6">ศุกร์ (๖)</option><option value="7">เสาร์ (๗)</option>
+      </select>
+    </div>
+    <div class="field"><label>เดือนเกิด (สากล)</label>
+      <select id="month">
+        <option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option>
+        <option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option>
+        <option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option>
+        <option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+      </select>
+    </div>
+    <div class="field"><label>ปีนักษัตร</label>
+      <select id="zodiac">
+        <option value="1">ชวด</option><option value="2">ฉลู</option><option value="3">ขาล</option>
+        <option value="4">เถาะ</option><option value="5">มะโรง</option><option value="6">มะเส็ง</option>
+        <option value="7">มะเมีย</option><option value="8">มะแม</option><option value="9">วอก</option>
+        <option value="10">ระกา</option><option value="11">จอ</option><option value="12">กุน</option>
+      </select>
+    </div>
+    <div class="field"><label>ปี พ.ศ. เกิด</label><input type="number" id="year" placeholder="เช่น 2516"></div>
+  </div>
+  <div class="btn-wrap"><button class="btn" onclick="runGrandAstrology()">✦ เปิดดวงชะตา</button></div>
+</div>
+
+<div class="result" id="resultArea">
+  <div class="base-tbl-wrap">
+    <table class="base-tbl" id="matrixTbl"></table>
+  </div>
+
+  <div class="topic-tabs">
+    <div class="topic-tab active" onclick="showTab(0)">✨ ชาติกำเนิด</div>
+    <div class="topic-tab" onclick="showTab(1)">💰 การเงิน</div>
+    <div class="topic-tab" onclick="showTab(2)">💼 การงาน</div>
+    <div class="topic-tab" onclick="showTab(3)">❤️ คู่ครอง</div>
+    <div class="topic-tab" onclick="showTab(4)">🌿 บั้นปลาย</div>
+  </div>
+  <div class="topic-panels">
+    <div id="p0" class="topic-panel active"></div>
+    <div id="p1" class="topic-panel"></div>
+    <div id="p2" class="topic-panel"></div>
+    <div id="p3" class="topic-panel"></div>
+    <div id="p4" class="topic-panel"></div>
+  </div>
+</div>
+
+<div class="footer">วิชานี้เป็นแนวทางเสริมการตัดสินใจ มิใช่ตัวกำหนดชะตาชีวิตทั้งหมด</div>
+</div>
+
+<script>
+const thaksa = [1, 2, 3, 4, 7, 5, 8, 6];
+const houseNames = [
+  ["อัตตะ", "หินะ", "ธนัง", "ปิตา", "มาตา", "โภคา", "มัชฌิมา"],
+  ["ตนุ", "กดุมพะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ"],
+  ["มรณะ", "ศุภะ", "กัมมะ", "ลาภะ", "พยายะ", "ทาสี", "ทาสา"]
+];
+const starDetails = {
+  1: "มีเกียรติ มั่นคงดุจพระอาทิตย์", 2: "เมตตา อ่อนโยนดุจจันทร์ฉาย", 3: "ขยัน กล้าหาญดุจนักรบ",
+  4: "ปัญญาดี เจรจาเป็นเลิศ", 5: "มีคุณธรรม ผู้ใหญ่เมตตา", 6: "สุนทรีย์ มีโชคด้านการเงิน", 7: "อดทน หนักแน่น มั่นคงยาวนาน"
+};
+
+function mod7(v) { let r = v % 7; return r === 0 ? 7 : r; }
+
+function showTab(idx) {
+  document.querySelectorAll('.topic-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.topic-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+function runGrandAstrology() {
+  const d = parseInt(document.getElementById('day').value);
+  const m = parseInt(document.getElementById('month').value);
+  const z = parseInt(document.getElementById('zodiac').value);
+  const y = parseInt(document.getElementById('year').value);
+  if(!y) return alert("กรุณาใส่ปีเกิด");
+
+  const mThai = (m === 12) ? 1 : m + 1;
+  const r1 = Array.from({length: 7}, (_, i) => mod7(d + i));
+  const r2 = Array.from({length: 7}, (_, i) => mod7(mThai + i));
+  const r3 = Array.from({length: 7}, (_, i) => mod7(z + i));
+  const r4 = r1.map((v, i) => v + r2[i] + r3[i]);
+  const r8 = r1.map((v, i) => mod7(v + r3[i] + 3));
+  const r9 = r8.map((v, i) => mod7(v + r1[i] - 1));
+
+  // Build Table
+  let tbl = `<tr><th>ฐาน</th>${[1,2,3,4,5,6,7].map(n => `<th>${n}</th>`).join('')}</tr>`;
+  const rows = [r1, r2, r3, r4, r8, r9];
+  const labels = ["๑ (วัน)", "๒ (เดือน)", "๓ (ปีนักษัตร)", "๔ (รวม)", "๘ (อาตมะ)", "๙ (อัตตา)"];
+  rows.forEach((row, idx) => {
+    tbl += `<tr><td class="row-label">${labels[idx]}</td>${row.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  });
+  document.getElementById('matrixTbl').innerHTML = tbl;
+
+  // Age & Thaksa
+  const age = 2569 - y + 1;
+  const sIdx = thaksa.indexOf(d);
+  const currPos = (sIdx + (age - 1)) % 8;
+  const sri = thaksa[(currPos + 3) % 8];
+  const kali = thaksa[(currPos + 7) % 8];
+
+  // Predictions Logic
+  const pData = [
+    `<h3>ชาติกำเนิดและพื้นฐาน</h3>เจ้าชะตาพื้นฐานนิสัยตกดาว ${r1[0]} บ่งบอกถึงความเป็นคน${starDetails[r1[0]]} พื้นฐานตระกูลมีความมั่นคงตามดาวปิตา ${r1[3]} และมาตา ${r1[4]}`,
+    `<h3>ฐานะทางการเงิน</h3>การเงินสัมพันธ์กับดาว ${r2[1]} (กดุมพะ) และฐานธนาเลข ${r9[3]} บ่งบอกว่า${starDetails[r2[1]]} มีเกณฑ์ตั้งตัวได้ด้วยความสามารถของตนเอง`,
+    `<h3>การงานและความสำเร็จ</h3>วิถีการงานตกภพกัมมะเลข ${r3[2]} ทำนายว่าจะเป็นคนทำงานแบบ${starDetails[r3[2]]} ความสำเร็จจะปรากฏชัดเจนในช่วงอายุที่ดาวศรีจรมาทับภพกัมมะ`,
+    `<h3>ชีวิตคู่และคนรัก</h3>ภพปัตนิสัมพันธ์เลข ${r2[6]} และภริยังเลข ${r9[6]} บ่งบอกว่าคู่ครองจะเป็นคนลักษณะ${starDetails[r2[6]]} คอยช่วยเหลืออุปถัมภ์กันเป็นอย่างดี`,
+    `<h3>บั้นปลายและสุขภาพ</h3>ชีวิตบั้นปลาย (นาวัง) ตกเลข ${r9[5]} สุขภาพระวังส่วนที่สัมพันธ์กับภพมรณะดาว ${r3[0]} ควรหมั่นดูแลเป็นพิเศษ แต่โดยรวมจะมีความสงบสุขในที่อยู่อาศัย`
+  ];
+
+  pData.forEach((txt, i) => {
+    let extra = `<br><hr><p>📅 <b>ดวงจรปี 2569:</b> ศรีจรคือเลข <span class="sri">${sri}</span> | กาลกิณีคือเลข <span class="kali">${kali}</span></p>`;
+    document.getElementById(`p${i}`).innerHTML = txt + extra;
+  });
+
+  document.getElementById('resultArea').classList.add('show');
+  window.scrollTo({ top: document.getElementById('resultArea').offsetTop, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
